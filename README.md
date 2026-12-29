@@ -1,12 +1,52 @@
-# React + Vite
+# Hotel Central website
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The website of the Central and Mono hotels and their restaurants in Rivne, Ukraine. Live at [central-rivne.com.ua](https://www.central-rivne.com.ua/).
 
-Currently, two official plugins are available:
+## What is inside
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Pages for both hotels, both restaurants, the conditions of stay and the «About» section.
+- Room booking for each hotel through the Servio reservation widget.
+- Two languages, Ukrainian and English, switched in the header; the choice is kept between visits.
+- A responsive layout for phones, tablets and desktops.
 
-## Expanding the ESLint configuration
+## Stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+React 19, React Router 7, Vite, SCSS, i18next.
+
+## Run it locally
+
+```bash
+npm install
+npm run dev
+```
+
+Booking needs the hotel's Servio company key. Put it in a `.env` file in the project root:
+
+```
+VITE_SERVIO_COMPANY_KEY=<the key>
+```
+
+## Build
+
+```bash
+npm run build
+```
+
+The result goes to `dist/`.
+
+## Structure
+
+```
+src/
+  pages/       one folder per page
+  sections/    the sections pages are built from
+  layouts/     reusable blocks for hotels and restaurants
+  components/  header, footer, room cards, popups
+  i18n/        ua.json and en.json with all texts
+  styles/      shared SCSS
+  utils/       helpers, the language switcher
+```
+
+## Rights
+
+The code is by Dmytro Bachmaniuk. Photos, texts and logos belong to the hotel and are not free to reuse.
